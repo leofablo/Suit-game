@@ -1,0 +1,48 @@
+/* FAQ size/styles: adjust the font-size, width, or padding here */
+details.faq {
+  /* change the values below to adjust FAQ size/spacing */
+  font-size: 1.25rem; /* <-- adjust font-size here to scale the FAQ text */
+  width: min(900px, 80%); /* <-- adjust width here to control box size */
+  margin: 40px auto; /* centers the FAQ and adds top/bottom space */
+  color: hsl(0deg 0% 25%);
+  border: 2px solid;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+details.faq summary {
+  cursor: pointer;
+  padding: 20px 24px; /* <-- change padding here to change box height */
+  outline-offset: 5px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Keep a visible arrow marker for the summary */
+details.faq summary::-webkit-details-marker {
+  /* hide default marker so we can use a consistent custom one */
+  display: none;
+}
+
+details.faq summary::before {
+  content: '▶';
+  display: inline-block;
+  margin-right: 8px;
+  font-size: 1.1em;
+  transform: rotate(0deg);
+  transition: transform 0.18s ease;
+}
+
+details.faq[open] summary::before {
+  transform: rotate(90deg); /* points down when open */
+}
+
+details.faq .answer {
+  background: hsl(0deg 0% 92.5%);
+  border-radius: 0 0 4px 4px;
+  padding: 12px 34px;
+  font-style: italic;
+  text-align: left; /* make the text on the summry on the left */
+
+}
